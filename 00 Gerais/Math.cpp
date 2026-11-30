@@ -1,5 +1,5 @@
 // CEIL DE INTS
-Ceil de a/b: (a + b - 1) / b
+    Ceil de a/b: (a + b - 1) / b
 
 
 // TERMO GERAL DA P.A
