@@ -27,7 +27,8 @@ struct Point {
     int half() const { return (y < 0 || (y == 0 && x < 0)); }
 
     // Ordenação padrão por (x, y) (C++20/23)
-    auto operator<=>(const Point&) const = default;
+    bool operator<(const Point& p) const { return tie(x, y) < tie(p.x, p.y); }
+    bool operator==(const Point& p) const { return x == p.x && y == p.y; }
 };
 
 int sgn(ll x) { return (x > 0) - (x < 0); }
@@ -38,7 +39,10 @@ int sgn(ll x) { return (x > 0) - (x < 0); }
 ll orient(Point a, Point b, Point c) {
     return (b - a).cross(c - a);
 }
-
+// Retorna o menor ângulo entre os vetores u e v em radianos: [0, pi]
+ld angle(Point u, Point v) {
+    return atan2l(abs(u.cross(v)), u.dot(v));
+}
 // Utilidade: verifica se o ponto P pertence ao segmento fechado AB.
 // Contrato: retorna true inclusive se P == A ou P == B (funciona se A == B). O(1).
 bool onSegment(Point p, Point a, Point b) {
