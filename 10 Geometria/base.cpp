@@ -43,6 +43,17 @@ ll orient(Point a, Point b, Point c) {
 ld angle(Point u, Point v) {
     return atan2l(abs(u.cross(v)), u.dot(v));
 }
+// Retorna true se o ângulo entre (u1, v1) é MENOR que entre (u2, v2)
+bool menor_angulo(Point u1, Point v1, Point u2, Point v2) {
+    __int128 d1 = u1.dot(v1), c1 = abs(u1.cross(v1));
+    __int128 d2 = u2.dot(v2), c2 = abs(u2.cross(v2));
+
+    // Ângulo agudo (dot >= 0) é sempre menor que obtuso (dot < 0)
+    if ((d1 >= 0) != (d2 >= 0)) return d1 >= 0;
+
+    // Quanto maior dot / |cross|, menor o ângulo em [0, pi]
+    return d1 * c2 > d2 * c1;
+}
 // Utilidade: verifica se o ponto P pertence ao segmento fechado AB.
 // Contrato: retorna true inclusive se P == A ou P == B (funciona se A == B). O(1).
 bool onSegment(Point p, Point a, Point b) {

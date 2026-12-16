@@ -38,4 +38,16 @@ int solve(int i, bool comecei) {
         return dp[i][comecei] = max(peguei, parei);
     }
 }
+// se voce quiser um kadane circular:
+    int n;
+    vector<int> v;
+    ll sem_volta=kadane(0,0,n);
+    ll soma_total=0;
+    FOR(i,0,n){
+        soma_total+=v[i];
+        v[i]=-v[i];
+        dp_bool[i][0]=dp_bool[i][1]=false;
+    }
+    ll com_volta=soma_total+kadane(0,0,tam);
+    max(sem_volta, com_volta)
 ===============================================================================
